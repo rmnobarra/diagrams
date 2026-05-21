@@ -1,0 +1,21 @@
+# Generated diagram exports (keep .drawio source files)
+docs/*.png
+docs/*.svg
+docs/*.pdf
+docs/*.drawio
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Editor
+*.swp
+*.swo
+*~
+.idea/
+.vscode/

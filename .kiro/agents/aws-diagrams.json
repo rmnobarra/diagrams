@@ -1,0 +1,20 @@
+{
+  "name": "aws-diagrams",
+  "description": "AWS architecture diagram generator using deploy-on-aws plugin",
+  "tools": ["@builtin", "@awsiac", "@awsknowledge", "@awspricing", "@awslabs.aws-documentation-mcp-server"],
+  "allowedTools": ["@builtin", "@awsiac", "@awsknowledge", "@awspricing", "@awslabs.aws-documentation-mcp-server"],
+  "resources": [
+    "skill://.kiro/plugins/deploy-on-aws/skills/aws-architecture-diagram/SKILL.md",
+    "skill://.kiro/plugins/deploy-on-aws/skills/deploy/SKILL.md"
+  ],
+  "hooks": {
+    "postToolUse": [
+      {
+        "matcher": "fs_write|write",
+        "command": "bash .kiro/plugins/deploy-on-aws/scripts/validate-drawio.sh",
+        "timeout_ms": 30000
+      }
+    ]
+  },
+  "welcomeMessage": "Ready to generate AWS architecture diagrams. Describe your architecture or say 'analyze' to scan your codebase."
+}
